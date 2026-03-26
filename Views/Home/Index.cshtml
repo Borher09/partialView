@@ -1,0 +1,23 @@
+@model IEnumerable<AulaPartialView.Models.Product>
+
+@{
+    ViewData["Title"] = "Lista de Produtos";
+}
+
+<div class="container py-4">
+    <h1 class="mb-4">Produtos</h1>
+    @foreach (var produto in Model)
+    {
+        @await Html.PartialAsync("_ProductCard", produto)
+    
+    }
+ 
+    <div class="mt-5 p-4 bg-light rounded border">
+        <h4>Informações Adicionais</h4>
+        <p class="text-muted mb-0">
+            Esta tabela foi renderizada utilizando uma <strong>Partial View</strong> (<code>_ProductCard.cshtml</code>). 
+            Isso mantém nossa view principal (<code>Index.cshtml</code>) mais limpa, separando a responsabilidade de estruturar os dados da tabela em um arquivo. 
+            Qualquer conteúdo anexado neste <code>div</code> (ou fora) continuará aparecendo nativamente logo após a injeção da tabela!
+        </p>
+    </div>
+</div>

@@ -1,0 +1,18 @@
+@model AulaPartialView.Models.Product
+
+<div class="card h-100 shadow-sm" style="max-width: 18rem;"> 
+    <div class="card-body">
+        <h4 class="card-text text-muted"> ID: @Model.Id</h4>
+        
+        <h5 class="card-title text-primary">Nome: @Model.Name</h5>
+
+        <h6 class="card-subtitle mb-2 text-success fw-bold"> Preço:
+            @Model.Price.ToString("C")
+        </h6>
+
+        <p class="card-text text-muted"> Decrição:
+            @Model.Description
+        </p>
+    </div>
+    
+</div>
